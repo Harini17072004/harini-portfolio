@@ -102,16 +102,7 @@ export function HeroSection() {
         >
           <div className="relative rounded-[2rem] border border-slate-200/80 bg-white p-3 shadow-2xl shadow-slate-200/60">
             <div className="absolute -inset-1 -z-10 rounded-[2.2rem] bg-gradient-to-br from-brand-200 via-white to-violet-200 blur-sm" aria-hidden="true" />
-            <div className="overflow-hidden rounded-[1.4rem] bg-slate-100">
-              <img
-                src={profile.photo.src}
-                alt={profile.photo.alt}
-                className="aspect-[4/4.5] w-full object-cover"
-                width={640}
-                height={720}
-              />
-            </div>
-            <div className="mt-3 flex items-start justify-between gap-4 rounded-2xl bg-slate-50 px-4 py-4">
+            <div className="flex items-start justify-between gap-4 rounded-2xl bg-slate-50 px-4 py-4">
               <div>
                 <p className="text-sm font-semibold text-ink-900">{profile.name}</p>
                 <p className="mt-0.5 text-xs text-ink-500">B.Tech CSE (Data Science) • CGPA 8.26</p>
