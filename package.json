@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npx tsc --noEmit && npx vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:mapping": "node --experimental-strip-types scripts/verify-skill-project-map.ts"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
@@ -17,6 +18,7 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

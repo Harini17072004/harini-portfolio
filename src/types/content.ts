@@ -30,9 +30,50 @@ export type EducationItem = {
   note?: string
 }
 
+export const skillIds = [
+  'python',
+  'sql',
+  'html',
+  'css',
+  'react',
+  'fastapi',
+  'rest-apis',
+  'mysql',
+  'numpy',
+  'pandas',
+  'matplotlib',
+  'machine-learning-fundamentals',
+  'deep-learning-fundamentals',
+  'generative-ai-fundamentals',
+  'git',
+  'github',
+  'excel',
+  'power-bi',
+] as const
+
+export type SkillId = (typeof skillIds)[number]
+
+export type SkillCategory =
+  | 'Languages'
+  | 'Web Development'
+  | 'Backend & APIs'
+  | 'Databases'
+  | 'Data & Machine Learning'
+  | 'AI & Tools'
+
+export type SkillKind = 'technology' | 'concept' | 'tool' | 'platform'
+
+export type Skill = {
+  id: SkillId
+  name: string
+  category: SkillCategory
+  kind: SkillKind
+  aliases?: readonly string[]
+}
+
 export type SkillGroup = {
-  category: string
-  items: string[]
+  category: SkillCategory
+  items: readonly Skill[]
 }
 
 export type ProjectLink = {

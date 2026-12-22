@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
 import { GitHubIcon, GitLabIcon } from '../ui/BrandIcons'
 import { Link } from 'react-router-dom'
+import { getSkillByTechLabel } from '../../lib/skillProjectMap'
 import type { Project } from '../../types/content'
 
 export function ProjectCard({ project }: { project: Project }) {
   const primaryLink = project.links[0]
   const isGitHub = primaryLink?.kind === 'github'
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60">
       <Link to={`/projects/${project.slug}`} className="block overflow-hidden bg-slate-100" aria-label={`Open ${project.title} details`}>
@@ -40,11 +42,35 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="mt-2 text-sm leading-6 text-ink-600">{project.tagline}</p>
 
         <div className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.tech.slice(0, 4).map((t) => (
-            <span key={t} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-ink-700">
-              {t}
-            </span>
-          ))}
+          {project.tech.slice(0, 4).map((t) => {
+            const skill = getSkillByTechLabel(t)
+            if (!skill) {
+              // Unmapped technology - render as static span
+              return (
+                <span key={t} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-ink-700">
+                  {t}
+                </span>
+              )
+            }
+            // Mapped technology - render as clickable button
+            return (
+              <button
+                key={t}
+                type="button"
+                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-ink-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 cursor-pointer"
+                onClick={() => {
+                  // Navigate to skills page with this skill
+                  const skill = getSkillByTechLabel(t)
+                  if (!skill) return
+                  window.location.href = `/skills?skill=${skill.id}#skills`
+                }}
+                aria-label={`View ${skill?.name} related projects`}
+                style={{ textDecoration: 'none' }}
+              >
+                {t}
+              </button>
+            )
+          })}
           {project.tech.length > 4 ? (
             <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-ink-500">
               +{project.tech.length - 4} more

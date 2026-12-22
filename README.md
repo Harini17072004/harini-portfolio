@@ -8,7 +8,19 @@ Personal portfolio website for **Harini Dasari** (Python & Full-Stack Developer 
 ## Features
 
 - **Single-page portfolio** with sections: Hero, About, Education, Skills, Projects, Experience, Contributions, Certifications, and Contact.
-- **Project detail pages** (`/projects/:slug`) with problem statement, objective, role, features, tech stack, architecture/workflow, and screenshots/visuals.
+- **Project detail pages** (`/projects/:slug`) with problem statement, objective, role, features, tech stack, architecture/workflow, screenshots/visuals, **Associated Skills**, and **Related Projects** recommendations.
+- **Skill–Project interlinking:** 
+  - Skills section shows 18 canonical skills with project counts and "View all related projects" links.
+  - Project cards link mapped technologies to the Skills section.
+  - Project detail pages show Associated Skills (canonical + unmapped) and Related Projects (up to 3, ranked by shared canonical skills + documented tech overlap).
+  - URL-based filter state: `/?skill=python#projects` navigates and filters automatically.
+- **Project filtering** (Projects section):
+  - Search by title, technology, or skill (case-insensitive).
+  - Filter by 18 skills, 5 categories (Full-Stack, AI/ML, Android, Backend, Open Source), and 7 project types.
+  - Combined AND filters with live result counts.
+  - Clear filters button; empty state with helpful message.
+  - Filters persist in URL; browser back/forward supported.
+- **Project detail pages** (`/projects/:slug`) with problem statement, objective, role, features, tech stack, architecture/workflow, screenshots/visuals, **Associated Skills** section (canonical + unmapped), and **Related Projects** section (up to 3 recommendations based on shared canonical skills + unmapped tech overlap).
 - **Responsive UI** with mobile navigation and smooth in-page navigation.
 - **Data-driven content** managed through TypeScript files in `src/data/`.
 - **Contact form with mailto fallback:** the form validates input and opens the visitor's email app with a pre-filled draft (no backend and no automatic message sending).
@@ -77,10 +89,17 @@ The dev server will start with Vite (default: http://localhost:5173).
 ### Available scripts
 
 ```bash
-npm run dev      # Start local development server
-npm run lint     # Run oxlint
-npm run build    # Type-check (tsc -b) and build for production
-npm run preview  # Preview the production build locally
+npm run dev           # Start local development server
+npm run lint          # Run oxlint
+npm run build         # Type-check (tsc --noEmit) and build for production
+npm run preview       # Preview the production build locally
+npm run test:mapping  # Run skill-project mapping verification (41 tests)
+# Filtering tests
+npx ts-node --experimental-strip-types scripts/test-filters.ts
+# Recommendation tests
+npx ts-node --experimental-strip-types scripts/test-recommendations.ts
+# Browser E2E tests
+npx playwright test tests/portfolio.spec.ts
 ```
 
 ## EmailJS / Contact Form Configuration

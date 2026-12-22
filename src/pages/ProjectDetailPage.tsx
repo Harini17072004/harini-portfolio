@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, Layers3, Target, Workflow } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ExternalLink, Layers3, Target, Workflow, Sparkles } from 'lucide-react'
 import { GitHubIcon, GitLabIcon } from '../components/ui/BrandIcons'
 import { Container } from '../components/layout/Container'
 import { Reveal } from '../components/ui/Reveal'
-import { getProjectBySlug, projects } from '../data/projects'
+import { getProjectBySlug } from '../data/projects'
+import { getEnhancedRelatedProjects, getSkillsForProject, getUnmappedProjectTech } from '../lib/skillProjectMap'
 
 export function ProjectDetailPage() {
   const { slug } = useParams()
@@ -161,6 +162,40 @@ export function ProjectDetailPage() {
           </Reveal>
         </div>
 
+        {/* Associated Skills */}
+        <div className="mt-12 border-t border-slate-200 pt-8">
+          <Reveal delay={0.15}>
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-brand-600" aria-hidden="true" />
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">Associated Skills</p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {getSkillsForProject(project.slug).map((skill) => (
+                <Link
+                  key={skill.id}
+                  to={`/?skill=${skill.id}#projects`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                  aria-label={`View all ${skill.name} related projects`}
+                >
+                  {skill.name}
+                </Link>
+              ))}
+              {getUnmappedProjectTech(project).map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-ink-500"
+                  aria-label={`${tech} (not in skill inventory)`}
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-ink-600">
+              Skills mapped via canonical relationships. Technologies not in the skill inventory are shown in muted style.
+            </p>
+          </Reveal>
+        </div>
+
         <div className="mt-12">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -181,19 +216,127 @@ export function ProjectDetailPage() {
           </div>
         </div>
 
+        {/* Related Projects */}
         <div className="mt-12 border-t border-slate-200 pt-8">
-          <p className="text-sm font-semibold text-ink-900">Other projects</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {projects.filter((p) => p.slug !== project.slug).map((p) => (
-              <Link
-                key={p.slug}
-                to={`/projects/${p.slug}`}
-                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
-              >
-                {p.title}
-              </Link>
-            ))}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-brand-600" aria-hidden="true" />
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">Related Projects</p>
+            </div>
+            <Link
+              to="/#projects"
+              className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+              aria-label="View all projects"
+            >
+              View All Projects <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </div>
+
+          {(() => {
+            const related = getEnhancedRelatedProjects(project.slug)
+            if (related.length === 0) {
+              return (
+                <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-ink-600">
+                  <p className="font-medium text-ink-900">No related projects found.</p>
+                  <p className="mt-1">This project does not share canonical skills or documented technologies with other projects in the portfolio.</p>
+                  <Link
+                    to="/#projects"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+                  >
+                    View All Projects <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              )
+            }
+            return (
+              <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {related.map((match, i) => (
+                  <Reveal key={match.project.slug} delay={i * 0.06} className="h-full">
+                    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60">
+                      <Link to={`/projects/${match.project.slug}`} className="block overflow-hidden bg-slate-100" aria-label={`Open ${match.project.title} details`}>
+                        <div className="aspect-[16/9] overflow-hidden">
+                          <img
+                            src={match.project.image?.src ?? '/images/projects/loan-default.svg'}
+                            alt={match.project.image?.alt ?? match.project.title}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                            loading="lazy"
+                          />
+                        </div>
+                      </Link>
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-600 ring-1 ring-violet-100">
+                            {match.project.category}
+                          </span>
+                        </div>
+                        <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink-900">
+                          <Link to={`/projects/${match.project.slug}`} className="hover:text-brand-700">
+                            {match.project.title}
+                          </Link>
+                        </h3>
+                        <p className="mt-1 text-xs font-medium text-ink-500">
+                          {match.project.groups.includes('Open Source Contribution') ? 'Group / open-source reference' : 'Personal project'}
+                        </p>
+
+                        {/* Shared skills/technologies */}
+                        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Shared technologies and skills">
+                          {match.sharedTechnologySkillIds.map((skillId) => (
+                            <span
+                              key={skillId}
+                              className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-700"
+                              aria-label={`Shared technology: ${skillId}`}
+                            >
+                              <Sparkles size={10} aria-hidden="true" />
+                              {skillId}
+                            </span>
+                          ))}
+                          {match.sharedConceptualSkillIds.map((skillId) => (
+                            <span
+                              key={`concept-${skillId}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-accent-700"
+                              aria-label={`Shared concept: ${skillId}`}
+                            >
+                              {skillId}
+                            </span>
+                          ))}
+                          {match.sharedUnmappedTech.map((tech) => (
+                            <span
+                              key={`unmapped-${tech}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-ink-500"
+                              aria-label={`Shared technology (unmapped): ${tech}`}
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                          <Link
+                            to={`/projects/${match.project.slug}`}
+                            className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+                          >
+                            View details <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                          {match.project.links[0] ? (
+                            <a
+                              href={match.project.links[0].href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-ink-500 transition hover:text-ink-900"
+                              aria-label={`Open ${match.project.title} on ${match.project.links[0].label}`}
+                            >
+                              {match.project.links[0].kind === 'github' ? <GitHubIcon size={14} /> : <GitLabIcon size={14} />}
+                              <span>{match.project.links[0].label}</span>
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            )
+          })()}
         </div>
       </Container>
     </section>
