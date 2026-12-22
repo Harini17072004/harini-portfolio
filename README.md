@@ -8,22 +8,20 @@ Personal portfolio website for **Harini Dasari** (Python & Full-Stack Developer 
 ## Features
 
 - **Single-page portfolio** with sections: Hero, About, Education, Skills, Projects, Experience, Contributions, Certifications, and Contact.
-- **Project detail pages** (`/projects/:slug`) with problem statement, objective, role, features, tech stack, architecture/workflow, screenshots/visuals, **Associated Skills**, and **Related Projects** recommendations.
-- **Skill–Project interlinking:** 
-  - Skills section shows 18 canonical skills with project counts and "View all related projects" links.
-  - Project cards link mapped technologies to the Skills section.
-  - Project detail pages show Associated Skills (canonical + unmapped) and Related Projects (up to 3, ranked by shared canonical skills + documented tech overlap).
+- **Interactive hero technology visualization:** desktop 3D CSS sphere with drag/keyboard rotation, pause/resume, reset, and an accessible skill-link list; mobile static accessible grid; reduced-motion static fallback.
+- **Skill–Project interlinking (canonical):** 18 skills, 10 projects, 31 canonical relationships.
+  - Skills section shows skill cards with project counts and URL-based selection.
+  - Interactive skill–project network (SVG) + list view fallback with selection, connected counts, details panel, and "View All Related Projects" links.
+  - Project cards link mapped technologies to skill filters.
+  - Project detail pages show Associated Skills and Related Projects (ranked by shared canonical skills + documented tech overlap).
   - URL-based filter state: `/?skill=python#projects` navigates and filters automatically.
-- **Project filtering** (Projects section):
-  - Search by title, technology, or skill (case-insensitive).
-  - Filter by 18 skills, 5 categories (Full-Stack, AI/ML, Android, Backend, Open Source), and 7 project types.
-  - Combined AND filters with live result counts.
-  - Clear filters button; empty state with helpful message.
-  - Filters persist in URL; browser back/forward supported.
-- **Project detail pages** (`/projects/:slug`) with problem statement, objective, role, features, tech stack, architecture/workflow, screenshots/visuals, **Associated Skills** section (canonical + unmapped), and **Related Projects** section (up to 3 recommendations based on shared canonical skills + unmapped tech overlap).
-- **Responsive UI** with mobile navigation and smooth in-page navigation.
-- **Data-driven content** managed through TypeScript files in `src/data/`.
-- **Contact form with mailto fallback:** the form validates input and opens the visitor's email app with a pre-filled draft (no backend and no automatic message sending).
+- **Project filtering:** search by title/technology/skill, category/type/skill filters, combined AND filters, live result count, clear filters, URL persistence, browser back/forward support.
+- **Project detail pages** (`/projects/:slug`): problem/objective/role/features/tech/architecture/workflow/screenshots, Associated Skills, Related Projects, and evidence-based architecture diagrams for 3 verified projects (Loan Default Prediction, Smart TV Movie Explorer, Vachik VoiceLab) with text equivalents.
+- **3D project cards:** subtle pointer tilt/glare on desktop pointers; disabled for coarse/touch pointers and reduced-motion users.
+- **Animated filtering and route transitions:** short transitions (Framer Motion) with reduced-motion support and route focus management.
+- **Responsive UI** with mobile navigation and keyboard-accessible controls.
+- **Accessibility/reduced motion:** skip link, semantic landmarks, focus-visible styles, accessible labels, reduced-motion fallbacks.
+- **Contact form with mailto fallback:** validates input and opens the visitor's email app with a pre-filled draft (no backend, no automatic message sending).
 - **Public assets:** resume PDF and certificate images served from `public/`.
 - **SEO/social basics:** meta tags, Open Graph/Twitter tags, canonical URL, `robots.txt`, and `sitemap.xml`.
 - **Vercel SPA rewrite** configured via `vercel.json`.
@@ -146,3 +144,20 @@ The production site is: https://harini-portfolio-rose.vercel.app
 ## License
 
 No license file is included in this repository. All personal content (name, resume, certificates, images, and project descriptions) belongs to Harini Dasari.
+
+## Testing / Verification
+
+```bash
+npm run lint
+npm run build
+node --experimental-strip-types scripts/verify-skill-project-map.ts
+node --experimental-strip-types scripts/test-filters.ts
+node --experimental-strip-types scripts/test-recommendations.ts
+npx playwright test
+```
+
+## Known limitations
+
+- Architecture diagrams are shown only for 3 projects with verified local/source evidence.
+- Lighthouse performance/accessibility scores can vary by environment; treat single-run scores as indicative.
+- Contact form uses mailto draft (no backend/automatic delivery).

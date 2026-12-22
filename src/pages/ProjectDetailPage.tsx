@@ -3,8 +3,10 @@ import { ArrowLeft, ArrowUpRight, ExternalLink, Layers3, Target, Workflow, Spark
 import { GitHubIcon, GitLabIcon } from '../components/ui/BrandIcons'
 import { Container } from '../components/layout/Container'
 import { Reveal } from '../components/ui/Reveal'
+import { Stagger, StaggerItem } from '../motion'
 import { getProjectBySlug } from '../data/projects'
 import { getEnhancedRelatedProjects, getSkillsForProject, getUnmappedProjectTech } from '../lib/skillProjectMap'
+import { ProjectArchitectureDiagram } from '../components/projects/ProjectArchitectureDiagram'
 
 export function ProjectDetailPage() {
   const { slug } = useParams()
@@ -17,7 +19,7 @@ export function ProjectDetailPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">Project not found</p>
           <h1 className="mt-3 text-3xl font-bold text-ink-900">This project page doesn't exist.</h1>
           <p className="mt-4 text-ink-600">The link may be outdated, or the project slug is incorrect.</p>
-          <Link to="/#projects" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+          <Link to="/#projects" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <ArrowLeft size={16} aria-hidden="true" /> Back to projects
           </Link>
         </Container>
@@ -32,21 +34,26 @@ export function ProjectDetailPage() {
       : []
 
   return (
-    <section className="py-14 md:py-20" aria-label={project.title}>
+    <section className="py-14 md:py-20 bg-surface" aria-label={project.title} data-testid="project-detail-page">
       <Container>
-        <Link to="/#projects" className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700">
+        <Link to="/#projects" className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <ArrowLeft size={16} aria-hidden="true" /> Back to projects
         </Link>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <Reveal>
+          <Reveal variant="fadeSlideUp">
             <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-accent-600 ring-1 ring-violet-100">{project.category}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-accent-600 ring-1 ring-violet-100">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+                  {project.category}
+                </span>
                 {project.groups.map((g) => (
-                  <span key={g} className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${g === 'Open Source Contribution' ? 'bg-slate-100 text-slate-700 ring-slate-200' : 'bg-blue-50 text-brand-700 ring-blue-100'}`}>{g}</span>
+                  <span key={g} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${g === 'Open Source Contribution' ? 'bg-slate-100 text-slate-700 ring-slate-200' : 'bg-blue-50 text-brand-700 ring-blue-100'}`}>
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    {g}
+                  </span>
                 ))}
-
               </div>
 
               <p className="mt-5 text-sm font-medium text-ink-500">
@@ -66,20 +73,18 @@ export function ProjectDetailPage() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                     >
                       <Icon size={16} aria-hidden="true" /> {link.label}
                     </a>
                   )
                 })}
               </div>
-
-
             </div>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-lg shadow-slate-200/50">
+          <Reveal variant="fadeSlideUp" delay={0.1}>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-elevated">
               <img
                 src={project.image?.src ?? '/images/projects/loan-default.svg'}
                 alt={project.image?.alt ?? project.title}
@@ -91,8 +96,8 @@ export function ProjectDetailPage() {
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          <Reveal delay={0.02} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Reveal variant="fadeSlideUp" delay={0.02} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-300">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100"><Target size={18} aria-hidden="true" /></span>
                 <h2 className="text-lg font-semibold text-ink-900">Problem statement</h2>
@@ -100,8 +105,8 @@ export function ProjectDetailPage() {
               <p className="mt-4 text-sm leading-7 text-ink-700">{project.problemStatement ?? 'To be verified.'}</p>
             </div>
           </Reveal>
-          <Reveal delay={0.06} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Reveal variant="fadeSlideUp" delay={0.06} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-300">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-accent-600 ring-1 ring-violet-100"><Layers3 size={18} aria-hidden="true" /></span>
                 <h2 className="text-lg font-semibold text-ink-900">Objective</h2>
@@ -109,8 +114,8 @@ export function ProjectDetailPage() {
               <p className="mt-4 text-sm leading-7 text-ink-700">{project.objective ?? 'To be verified.'}</p>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Reveal variant="fadeSlideUp" delay={0.1} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-300">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"><Workflow size={18} aria-hidden="true" /></span>
                 <h2 className="text-lg font-semibold text-ink-900">My role</h2>
@@ -121,8 +126,8 @@ export function ProjectDetailPage() {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Reveal delay={0.05} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <Reveal variant="fadeSlideUp" delay={0.05} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-300 sm:p-7">
               <h2 className="text-xl font-semibold text-ink-900">Key features</h2>
               <ul className="mt-5 space-y-3">
                 {(project.features?.length ? project.features : project.highlights).map((item) => (
@@ -135,12 +140,13 @@ export function ProjectDetailPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <Reveal variant="fadeSlideUp" delay={0.1} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-300 sm:p-7">
               <h2 className="text-xl font-semibold text-ink-900">Technology stack</h2>
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.tech.map((t) => (
-                  <span key={t} className="rounded-full border border-brand-100 bg-brand-50 px-3 py-1.5 text-sm text-ink-700">
+                  <span key={t} className="inline-flex items-center gap-1 rounded-full border border-brand-100 bg-brand-50 px-3 py-1.5 text-sm text-ink-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
                     {t}
                   </span>
                 ))}
@@ -150,7 +156,7 @@ export function ProjectDetailPage() {
                 <ol className="mt-4 space-y-3">
                   {project.architecture.map((step, i) => (
                     <li key={step} className="flex gap-3 text-sm leading-7 text-ink-700">
-                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-ink-700">{i + 1}</span>
+                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700">{i + 1}</span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -162,9 +168,13 @@ export function ProjectDetailPage() {
           </Reveal>
         </div>
 
+        <Reveal variant="fadeSlideUp" delay={0.12}>
+          <ProjectArchitectureDiagram project={project} />
+        </Reveal>
+
         {/* Associated Skills */}
         <div className="mt-12 border-t border-slate-200 pt-8">
-          <Reveal delay={0.15}>
+          <Reveal variant="fadeSlideUp" delay={0.15}>
             <div className="flex items-center gap-2">
               <Sparkles size={18} className="text-brand-600" aria-hidden="true" />
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">Associated Skills</p>
@@ -174,8 +184,8 @@ export function ProjectDetailPage() {
                 <Link
                   key={skill.id}
                   to={`/?skill=${skill.id}#projects`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-                  aria-label={`View all ${skill.name} related projects`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 transition-all duration-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                  aria-label={`${skill.name} - view related projects`}
                 >
                   {skill.name}
                 </Link>
@@ -186,6 +196,7 @@ export function ProjectDetailPage() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-ink-500"
                   aria-label={`${tech} (not in skill inventory)`}
                 >
+                  <span className="h-1 w-1 rounded-full bg-slate-400" aria-hidden="true" />
                   {tech}
                 </span>
               ))}
@@ -206,9 +217,9 @@ export function ProjectDetailPage() {
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {screenshots.map((shot) => (
-              <figure key={shot.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <figure key={shot.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card hover:shadow-card-hover transition-all duration-300">
                 <div className="bg-slate-100">
-                  <img src={shot.src} alt={shot.alt} className="h-64 w-full object-cover object-top" loading="lazy" />
+                  <img src={shot.src} alt={shot.alt} className="h-64 w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]" loading="lazy" />
                 </div>
                 <figcaption className="px-4 py-3 text-xs leading-5 text-ink-600">{shot.caption ?? shot.alt}</figcaption>
               </figure>
@@ -225,7 +236,7 @@ export function ProjectDetailPage() {
             </div>
             <Link
               to="/#projects"
-              className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               aria-label="View all projects"
             >
               View All Projects <ArrowUpRight size={15} aria-hidden="true" />
@@ -241,7 +252,7 @@ export function ProjectDetailPage() {
                   <p className="mt-1">This project does not share canonical skills or documented technologies with other projects in the portfolio.</p>
                   <Link
                     to="/#projects"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                   >
                     View All Projects <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
@@ -249,92 +260,97 @@ export function ProjectDetailPage() {
               )
             }
             return (
-              <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {related.map((match, i) => (
-                  <Reveal key={match.project.slug} delay={i * 0.06} className="h-full">
-                    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60">
-                      <Link to={`/projects/${match.project.slug}`} className="block overflow-hidden bg-slate-100" aria-label={`Open ${match.project.title} details`}>
-                        <div className="aspect-[16/9] overflow-hidden">
-                          <img
-                            src={match.project.image?.src ?? '/images/projects/loan-default.svg'}
-                            alt={match.project.image?.alt ?? match.project.title}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
-                          />
-                        </div>
-                      </Link>
-                      <div className="flex flex-1 flex-col p-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-600 ring-1 ring-violet-100">
-                            {match.project.category}
-                          </span>
-                        </div>
-                        <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink-900">
-                          <Link to={`/projects/${match.project.slug}`} className="hover:text-brand-700">
-                            {match.project.title}
+              <Reveal variant="fadeSlideUp" delay={0.1}>
+                <Stagger each={0.08}>
+                  <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {related.map((match) => (
+                      <StaggerItem key={match.project.slug} variant="default">
+                        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 overflow-hidden">
+                          <Link to={`/projects/${match.project.slug}`} className="block overflow-hidden bg-slate-100" aria-label={`Open ${match.project.title} details`}>
+                            <div className="aspect-[16/9] overflow-hidden relative">
+                              <img
+                                src={match.project.image?.src ?? '/images/projects/loan-default.svg'}
+                                alt={match.project.image?.alt ?? match.project.title}
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                loading="lazy"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+                            </div>
                           </Link>
-                        </h3>
-                        <p className="mt-1 text-xs font-medium text-ink-500">
-                          {match.project.groups.includes('Open Source Contribution') ? 'Group / open-source reference' : 'Personal project'}
-                        </p>
+                          <div className="flex flex-1 flex-col p-5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-accent-600 ring-1 ring-violet-100">
+                                <span className="h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+                                {match.project.category}
+                              </span>
+                            </div>
+                            <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink-900 group-hover:text-brand-600 transition-colors">
+                              <Link to={`/projects/${match.project.slug}`}>
+                                {match.project.title}
+                              </Link>
+                            </h3>
+                            <p className="mt-1 text-xs font-medium text-ink-500">{match.project.groups.includes('Open Source Contribution') ? 'Group / open-source reference' : 'Personal project'}</p>
 
-                        {/* Shared skills/technologies */}
-                        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Shared technologies and skills">
-                          {match.sharedTechnologySkillIds.map((skillId) => (
-                            <span
-                              key={skillId}
-                              className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-700"
-                              aria-label={`Shared technology: ${skillId}`}
-                            >
-                              <Sparkles size={10} aria-hidden="true" />
-                              {skillId}
-                            </span>
-                          ))}
-                          {match.sharedConceptualSkillIds.map((skillId) => (
-                            <span
-                              key={`concept-${skillId}`}
-                              className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-accent-700"
-                              aria-label={`Shared concept: ${skillId}`}
-                            >
-                              {skillId}
-                            </span>
-                          ))}
-                          {match.sharedUnmappedTech.map((tech) => (
-                            <span
-                              key={`unmapped-${tech}`}
-                              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-ink-500"
-                              aria-label={`Shared technology (unmapped): ${tech}`}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
+                            {/* Shared skills/technologies */}
+                            <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Shared technologies and skills">
+                              {match.sharedTechnologySkillIds.map((skillId) => (
+                                <span
+                                  key={skillId}
+                                  className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-700"
+                                  aria-label={`Shared technology: ${skillId}`}
+                                >
+                                  <Sparkles size={10} aria-hidden="true" />
+                                  {skillId}
+                                </span>
+                              ))}
+                              {match.sharedConceptualSkillIds.map((skillId) => (
+                                <span
+                                  key={`concept-${skillId}`}
+                                  className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-accent-700"
+                                  aria-label={`Shared concept: ${skillId}`}
+                                >
+                                  {skillId}
+                                </span>
+                              ))}
+                              {match.sharedUnmappedTech.map((tech) => (
+                                <span
+                                  key={`unmapped-${tech}`}
+                                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-ink-500"
+                                  aria-label={`Shared technology (unmapped): ${tech}`}
+                                >
+                                  <span className="h-1 w-1 rounded-full bg-slate-400" aria-hidden="true" />
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
 
-                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                          <Link
-                            to={`/projects/${match.project.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition hover:text-brand-700"
-                          >
-                            View details <ArrowUpRight size={14} aria-hidden="true" />
-                          </Link>
-                          {match.project.links[0] ? (
-                            <a
-                              href={match.project.links[0].href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-ink-500 transition hover:text-ink-900"
-                              aria-label={`Open ${match.project.title} on ${match.project.links[0].label}`}
-                            >
-                              {match.project.links[0].kind === 'github' ? <GitHubIcon size={14} /> : <GitLabIcon size={14} />}
-                              <span>{match.project.links[0].label}</span>
-                            </a>
-                          ) : null}
-                        </div>
-                      </div>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
+                            <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                              <Link
+                                to={`/projects/${match.project.slug}`}
+                                className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                              >
+                                View details <ArrowUpRight size={14} aria-hidden="true" />
+                              </Link>
+                              {match.project.links[0] ? (
+                                <a
+                                  href={match.project.links[0].href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-ink-500 transition-colors hover:text-brand-600 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                                  aria-label={`Open ${match.project.title} on ${match.project.links[0].label}`}
+                                >
+                                  {match.project.links[0].kind === 'github' ? <GitHubIcon size={14} /> : <GitLabIcon size={14} />}
+                                  <span>{match.project.links[0].label}</span>
+                                </a>
+                              ) : null}
+                            </div>
+                          </div>
+                        </article>
+                      </StaggerItem>
+                    ))}
+                  </div>
+                </Stagger>
+              </Reveal>
             )
           })()}
         </div>

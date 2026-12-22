@@ -78,7 +78,7 @@ export function ContactSection() {
   }
 
   const inputClass = (hasError?: string) =>
-    `mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 outline-none transition focus:ring-4 ${
+    `mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:ring-4 ${
       hasError
         ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
         : 'border-slate-300 focus:border-brand-400 focus:ring-brand-100'
@@ -88,7 +88,7 @@ export function ContactSection() {
     <section id="contact" className="bg-surface-alt py-20 md:py-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <Reveal>
+          <Reveal variant="fadeSlideUp">
             <div>
               <SectionHeading
                 eyebrow="Contact"
@@ -96,15 +96,15 @@ export function ContactSection() {
                 description="I'm open to entry-level opportunities in Python, full-stack, software, and AI/ML development. Feel free to reach out."
               />
               <div className="mt-8 space-y-4">
-                <a href={`mailto:${profile.email}`} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-md">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100"><Mail size={18} aria-hidden="true" /></span>
+                <a href={`mailto:${profile.email}`} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-brand-300 hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 group-hover:scale-105 transition-transform duration-300"><Mail size={18} aria-hidden="true" /></span>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Professional Email</p>
                     <p className="text-sm font-medium text-ink-900 group-hover:text-brand-700 break-all">{profile.email}</p>
                   </div>
                 </a>
                 <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-accent-600 ring-1 ring-violet-100"><MapPin size={18} aria-hidden="true" /></span>
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-accent-600 ring-1 ring-violet-100"><MapPin size={18} aria-hidden="true" /></span>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Location</p>
                     <p className="text-sm font-medium text-ink-900">{profile.location}</p>
@@ -121,7 +121,7 @@ export function ContactSection() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-700"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                     >
                       <Icon size={16} aria-hidden="true" /> {label}
                     </a>
@@ -132,8 +132,8 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <Reveal variant="fadeSlideUp" delay={0.1}>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
               <h3 className="text-xl font-semibold text-ink-900">Send a message</h3>
               <p className="mt-2 text-sm leading-6 text-ink-500">
                 No backend/email service is configured. Submitting this form will open your email app with a pre-filled draft to <span className="font-medium text-ink-700">{profile.email}</span>.
@@ -168,7 +168,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                    className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                   >
                     {status === 'submitting' ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
                     {status === 'submitting' ? 'Opening email app...' : 'Open Email Draft'}
