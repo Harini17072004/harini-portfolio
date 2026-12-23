@@ -8,7 +8,7 @@ Personal portfolio website for **Harini Dasari** (Python & Full-Stack Developer 
 ## Features
 
 - **Single-page portfolio** with sections: Hero, About, Education, Skills, Projects, Experience, Contributions, Certifications, and Contact.
-- **Interactive hero technology visualization:** desktop 3D CSS sphere with drag/keyboard rotation, pause/resume, reset, and an accessible skill-link list; mobile static accessible grid; reduced-motion static fallback.
+- **Premium hero (redesigned):** clean recruiter-focused intro (availability, role, summary, CTAs, social/resume links) with a subtle gradient background; desktop floating technology ecosystem showing 6 featured technologies (Python, React, FastAPI, NumPy, Machine Learning fundamentals, REST APIs) as interactive cards around a central HD sphere with canonical project counts, pause/reset controls, keyboard/touch navigation, and reduced-motion/offscreen-safe behavior; mobile lightweight accessible technology grid (no 3D animation). Includes developer statistics (Projects, Technical Skills, Skill-Project Connections, Academic CGPA) derived from canonical portfolio data with reduced-motion-safe count-up.
 - **Skill–Project interlinking (canonical):** 18 skills, 10 projects, 31 canonical relationships.
   - Skills section shows skill cards with project counts and URL-based selection.
   - Interactive skill–project network (SVG) + list view fallback with selection, connected counts, details panel, and "View All Related Projects" links.

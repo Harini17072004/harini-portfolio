@@ -2,58 +2,69 @@ import { test, expect } from '@playwright/test';
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5173';
 
-test.describe('Phase 2D - Technology Sphere (interactive + accessible)', () => {
-  test('desktop shows interactive 3D sphere and accessible skill list', async ({ page }) => {
+test.describe('Phase 2D - Technology Ecosystem (interactive + accessible)', () => {
+  test('desktop shows interactive technology ecosystem and featured tech links', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(BASE_URL);
     await page.waitForLoadState('networkidle');
 
-    await expect(page.locator('[aria-label*="Interactive technology skills sphere"]')).toBeVisible();
-    const accessibleList = page.locator('[aria-label="Technology skills - accessible list"]');
-    await expect(accessibleList).toBeVisible();
-    await expect(accessibleList.locator('a[href*="skill=python"]').first()).toBeVisible();
+    const ecosystem = page.locator('[aria-label="Interactive technology ecosystem"]');
+    await expect(ecosystem).toBeVisible();
+    // Featured technologies are present as accessible links with canonical counts
+    await expect(page.locator('a[href*="skill=python#projects"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="Python: 7 project"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="React: 5 project"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="FastAPI: 5 project"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="NumPy: 2 project"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="Machine Learning fundamentals: 3 project"]').first()).toBeVisible();
+    await expect(page.locator('a[aria-label*="REST APIs: 2 project"]').first()).toBeVisible();
   });
 
-  test('sphere controls (pause/reset) are keyboard operable', async ({ page }) => {
+  test('ecosystem controls (pause/reset) are keyboard operable', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(BASE_URL);
     await page.waitForLoadState('networkidle');
 
-    const sphere = page.locator('[aria-label*="Interactive technology skills sphere"]');
-    await sphere.focus();
-    await expect(page.locator('button[aria-label="Pause animation"]')).toBeVisible();
-    await page.locator('button[aria-label="Pause animation"]').focus();
+    const pause = page.locator('button[aria-label="Pause animation"]');
+    await expect(pause).toBeVisible();
+    await pause.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('button[aria-label="Resume animation"]')).toBeVisible();
     await page.locator('button[aria-label="Resume animation"]').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('button[aria-label="Pause animation"]')).toBeVisible();
-    await page.locator('button[aria-label="Reset orientation"]').click({ force: true });
+
+    const reset = page.locator('button[aria-label="Reset interaction"]');
+    await expect(reset).toBeVisible();
+    await reset.focus();
+    await page.keyboard.press('Enter');
   });
 
-  test('keyboard controls: arrow keys rotate, space toggles pause', async ({ page }) => {
+  test('technology card is keyboard focusable and activates navigation', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(BASE_URL);
     await page.waitForLoadState('networkidle');
 
-    const sphere = page.locator('[aria-label*="Interactive technology skills sphere"]');
-    await sphere.focus();
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowLeft');
-    await page.keyboard.press('Space');
-    await expect(page.locator('button[aria-label="Resume animation"]')).toBeVisible();
-    await page.keyboard.press('Space');
-    await expect(page.locator('button[aria-label="Pause animation"]')).toBeVisible();
+    const pythonCard = page.locator('[aria-label="Interactive technology ecosystem"] a[aria-label*="Python: 7 project"]').first();
+    await pythonCard.focus();
+    await expect(pythonCard).toBeFocused();
+    await Promise.all([
+      page.waitForURL(/skill=python/),
+      page.keyboard.press('Enter'),
+    ]);
+    expect(page.url()).toContain('#projects');
   });
 
-  test('reduced motion shows static accessible grid (no 3D sphere)', async ({ page }) => {
+  test('reduced motion shows static accessible grid (no interactive ecosystem)', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(BASE_URL);
     await page.waitForLoadState('networkidle');
 
-    await expect(page.locator('[aria-label="Technology skills visualization - static view"]')).toBeVisible();
-    await expect(page.locator('[aria-label*="Interactive technology skills sphere"]')).toHaveCount(0);
+    await expect(page.locator('[aria-label="Technology ecosystem visualization - static view"]')).toBeVisible();
+    await expect(page.locator('[aria-label="Interactive technology ecosystem"]')).toHaveCount(0);
+    // static view still exposes technology links
+    await expect(page.locator('a[href*="skill=python#projects"]').first()).toBeVisible();
   });
 
   test('mobile shows static fallback grid', async ({ page }) => {
@@ -79,7 +90,8 @@ test.describe('Phase 2D - Technology Sphere (interactive + accessible)', () => {
     await page.waitForTimeout(200);
     await page.locator('#home').scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);
-    await expect(page.locator('[aria-label*="Interactive technology skills sphere"]')).toBeVisible();
+    await expect(page.locator('#home')).toBeVisible();
+    await expect(page.locator('a[href*="skill=python#projects"]').first()).toBeVisible();
   });
 });
 
